@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Không Khó trên GitHub: lab và script Microsoft Security, AI Security</title>
+<meta name="description" content="Script PowerShell, query KQL và mẫu cấu hình đi kèm 25 bài hands-on Microsoft Security và AI Security trên khongkho.com.">
+<link rel="canonical" href="https://github.khongkho.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Không Khó trên GitHub">
+<meta property="og:description" content="Script PowerShell, query KQL và mẫu cấu hình đi kèm 25 bài hands-on Microsoft Security và AI Security trên khongkho.com.">
+<meta property="og:url" content="https://github.khongkho.com/">
+<meta property="og:image" content="https://github.khongkho.com/assets/og.png">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/BeVietnamPro-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="https://www.khongkho.com/"><img src="assets/logo.png" alt="Không Khó - khongkho.com" width="300" height="40"></a>
+    <nav>
+      <a href="#labs">Lab</a>
+      <a href="#tac-gia">Tác giả</a>
+      <a href="https://www.khongkho.com/">Blog</a>
+      <a class="gh" href="https://github.com/dakmedia" aria-label="GitHub của dakmedia"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Microsoft Security · AI Security · Hands-on</p>
+    <h1>Không Khó trên GitHub</h1>
+    <p class="lead">Script PowerShell, query KQL và mẫu cấu hình đi kèm các bài hands-on trên <a href="https://www.khongkho.com/">khongkho.com</a>. Đọc bài để hiểu vì sao, lấy script để làm nhanh, và luôn có đường rollback.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/dakmedia/khongkho-labs"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Xem khongkho-labs</span></a>
+      <a class="btn outline" href="https://www.khongkho.com/">Đọc blog</a>
+    </div>
+    <ul class="stats">
+      <li><strong>25</strong><span>bài có script</span></li>
+      <li><strong>57</strong><span>script PowerShell</span></li>
+      <li><strong>53</strong><span>query KQL</span></li>
+      <li><strong>MIT</strong><span>giấy phép mở</span></li>
+    </ul>
+  </div>
+</section>
+
+<main>
+  <section class="wrap featured">
+    <div class="card feat">
+      <div class="feat-text">
+        <p class="kicker">Repo chính</p>
+        <h2><a href="https://github.com/dakmedia/khongkho-labs">khongkho-labs</a></h2>
+        <p>Mỗi thư mục ứng với một bài viết, tên thư mục trùng đường dẫn của bài. Trong thư mục có README liệt kê script và link về bài.</p>
+        <ul class="ticks">
+          <li>PowerShell dùng <strong>Microsoft Graph PowerShell SDK</strong>; script Purview/Exchange dùng <code>ExchangeOnlineManagement</code>.</li>
+          <li>Query KQL chạy trong <strong>Advanced Hunting</strong> (Microsoft Defender) hoặc <strong>Microsoft Sentinel</strong>.</li>
+          <li>Script được kiểm tra cú pháp tự động bằng GitHub Actions. Hãy chạy thử trên tenant lab trước khi dùng cho production.</li>
+        </ul>
+      </div>
+      <div class="feat-side">
+        <a class="btn" href="https://github.com/dakmedia/khongkho-labs"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Mở repo</span></a>
+        <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/issues/new/choose">Báo lỗi script</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="labs">
+    <div class="sec-head">
+      <h2>Lab theo bài viết</h2>
+      <p>Chọn chủ đề hoặc gõ tên sản phẩm để lọc.</p>
+    </div>
+    <div class="tools">
+      <div class="filters" role="group" aria-label="Lọc theo chủ đề"><button class="filter on" data-cat="">Tất cả</button><button class="filter" data-cat="Entra ID">Entra ID</button><button class="filter" data-cat="Zero Trust">Zero Trust</button><button class="filter" data-cat="Defender">Defender</button><button class="filter" data-cat="XDR">XDR</button><button class="filter" data-cat="Purview">Purview</button><button class="filter" data-cat="Intune">Intune</button><button class="filter" data-cat="Sentinel">Sentinel</button><button class="filter" data-cat="AI Security">AI Security</button></div>
+      <input class="search" type="search" placeholder="Tìm: Conditional Access, DLP, KQL…" aria-label="Tìm lab">
+    </div>
+    <div class="grid">
+      <article class="lab" data-cats="Purview|AI Security" data-text="copilot và ai chat: chặn rò rỉ dữ liệu khách hàng purview ai security copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang  kql">
+        <a class="lab-img" href="https://www.khongkho.com/copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/"><img src="assets/covers/copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang.jpg" alt="Ảnh bìa bài Copilot và AI Chat: Chặn rò rỉ dữ liệu khách hàng trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Purview</span><span class="chip">AI Security</span></div>
+          <h3><a href="https://www.khongkho.com/copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/">Copilot và AI Chat: Chặn rò rỉ dữ liệu khách hàng</a></h3>
+          <p class="lab-meta">2 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Defender" data-text="shadow it: phát hiện ứng dụng oauth và saas chưa được duyệt defender shadow-it-phat-hien-ung-dung-saas powershell kql">
+        <a class="lab-img" href="https://www.khongkho.com/shadow-it-phat-hien-ung-dung-saas/"><img src="assets/covers/shadow-it-phat-hien-ung-dung-saas.jpg" alt="Ảnh bìa bài Shadow IT: Phát hiện ứng dụng OAuth và SaaS chưa được duyệt trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Defender</span></div>
+          <h3><a href="https://www.khongkho.com/shadow-it-phat-hien-ung-dung-saas/">Shadow IT: Phát hiện ứng dụng OAuth và SaaS chưa được duyệt</a></h3>
+          <p class="lab-meta">4 PowerShell · 1 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/shadow-it-phat-hien-ung-dung-saas/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/shadow-it-phat-hien-ung-dung-saas">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Entra ID" data-text="passwordless: triển khai passkey và mfa chống phishing entra id passwordless-va-phishing-resistant-mfa powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/passwordless-va-phishing-resistant-mfa/"><img src="assets/covers/passwordless-va-phishing-resistant-mfa.jpg" alt="Ảnh bìa bài Passwordless: Triển khai passkey và MFA chống phishing trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Entra ID</span></div>
+          <h3><a href="https://www.khongkho.com/passwordless-va-phishing-resistant-mfa/">Passwordless: Triển khai passkey và MFA chống phishing</a></h3>
+          <p class="lab-meta">3 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/passwordless-va-phishing-resistant-mfa/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/passwordless-va-phishing-resistant-mfa">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Intune" data-text="intune cho smb: thiết bị compliant, bitlocker, laps và ca005 intune intune-cho-smb-thiet-bi-compliant powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/intune-cho-smb-thiet-bi-compliant/"><img src="assets/covers/intune-cho-smb-thiet-bi-compliant.jpg" alt="Ảnh bìa bài Intune cho SMB: Thiết bị compliant, BitLocker, LAPS và CA005 trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Intune</span></div>
+          <h3><a href="https://www.khongkho.com/intune-cho-smb-thiet-bi-compliant/">Intune cho SMB: Thiết bị compliant, BitLocker, LAPS và CA005</a></h3>
+          <p class="lab-meta">2 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/intune-cho-smb-thiet-bi-compliant/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/intune-cho-smb-thiet-bi-compliant">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Entra ID" data-text="conditional access cho smb: 7 policy thay security defaults entra id conditional-access-cho-smb-7-policy powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/conditional-access-cho-smb-7-policy/"><img src="assets/covers/conditional-access-cho-smb-7-policy.jpg" alt="Ảnh bìa bài Conditional Access cho SMB: 7 policy thay Security defaults trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Entra ID</span></div>
+          <h3><a href="https://www.khongkho.com/conditional-access-cho-smb-7-policy/">Conditional Access cho SMB: 7 policy thay Security defaults</a></h3>
+          <p class="lab-meta">4 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/conditional-access-cho-smb-7-policy/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/conditional-access-cho-smb-7-policy">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Defender" data-text="chống ransomware: asr, controlled folder access và onedrive defender chong-ransomware-asr-onedrive powershell kql">
+        <a class="lab-img" href="https://www.khongkho.com/chong-ransomware-asr-onedrive/"><img src="assets/covers/chong-ransomware-asr-onedrive.jpg" alt="Ảnh bìa bài Chống ransomware: ASR, Controlled folder access và OneDrive trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Defender</span></div>
+          <h3><a href="https://www.khongkho.com/chong-ransomware-asr-onedrive/">Chống ransomware: ASR, Controlled folder access và OneDrive</a></h3>
+          <p class="lab-meta">4 PowerShell · 2 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/chong-ransomware-asr-onedrive/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/chong-ransomware-asr-onedrive">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Entra ID|Defender" data-text="microsoft 365 business premium: 6 bước bảo mật nền tảng entra id defender microsoft-365-business-premium-tinh-nang-bao-mat powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/microsoft-365-business-premium-tinh-nang-bao-mat/"><img src="assets/covers/microsoft-365-business-premium-tinh-nang-bao-mat.jpg" alt="Ảnh bìa bài Microsoft 365 Business Premium: 6 bước bảo mật nền tảng trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Entra ID</span><span class="chip">Defender</span></div>
+          <h3><a href="https://www.khongkho.com/microsoft-365-business-premium-tinh-nang-bao-mat/">Microsoft 365 Business Premium: 6 bước bảo mật nền tảng</a></h3>
+          <p class="lab-meta">3 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/microsoft-365-business-premium-tinh-nang-bao-mat/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/microsoft-365-business-premium-tinh-nang-bao-mat">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Zero Trust|XDR|Sentinel" data-text="soc playbook với microsoft security: kiến trúc, runbook và kpi zero trust xdr sentinel soc-playbook-microsoft-security  kql">
+        <a class="lab-img" href="https://www.khongkho.com/soc-playbook-microsoft-security/"><img src="assets/covers/soc-playbook-microsoft-security.jpg" alt="Ảnh bìa bài SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Zero Trust</span><span class="chip">XDR</span><span class="chip">Sentinel</span></div>
+          <h3><a href="https://www.khongkho.com/soc-playbook-microsoft-security/">SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI</a></h3>
+          <p class="lab-meta">15 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/soc-playbook-microsoft-security/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/soc-playbook-microsoft-security">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Zero Trust|Purview" data-text="microsoft purview: bảo vệ dữ liệu từ phân loại đến insider risk zero trust purview purview-bao-ve-du-lieu-insider-risk powershell kql">
+        <a class="lab-img" href="https://www.khongkho.com/purview-bao-ve-du-lieu-insider-risk/"><img src="assets/covers/purview-bao-ve-du-lieu-insider-risk.jpg" alt="Ảnh bìa bài Microsoft Purview: Bảo vệ dữ liệu từ phân loại đến Insider Risk trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Zero Trust</span><span class="chip">Purview</span></div>
+          <h3><a href="https://www.khongkho.com/purview-bao-ve-du-lieu-insider-risk/">Microsoft Purview: Bảo vệ dữ liệu từ phân loại đến Insider Risk</a></h3>
+          <p class="lab-meta">3 PowerShell · 3 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/purview-bao-ve-du-lieu-insider-risk/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/purview-bao-ve-du-lieu-insider-risk">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Zero Trust|Sentinel" data-text="microsoft sentinel: dựng siem và tạo analytics rules từ đầu zero trust sentinel xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules  kql">
+        <a class="lab-img" href="https://www.khongkho.com/xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules/"><img src="assets/covers/xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules.jpg" alt="Ảnh bìa bài Microsoft Sentinel: Dựng SIEM và tạo analytics rules từ đầu trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Zero Trust</span><span class="chip">Sentinel</span></div>
+          <h3><a href="https://www.khongkho.com/xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules/">Microsoft Sentinel: Dựng SIEM và tạo analytics rules từ đầu</a></h3>
+          <p class="lab-meta">5 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Entra ID|Zero Trust|AI Security" data-text="global secure access: thay vpn, lọc web và bảo vệ truy cập ai entra id zero trust ai security global-secure-access-thay-vpn powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/global-secure-access-thay-vpn/"><img src="assets/covers/global-secure-access-thay-vpn.jpg" alt="Ảnh bìa bài Global Secure Access: Thay VPN, lọc web và bảo vệ truy cập AI trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Entra ID</span><span class="chip">Zero Trust</span><span class="chip">AI Security</span></div>
+          <h3><a href="https://www.khongkho.com/global-secure-access-thay-vpn/">Global Secure Access: Thay VPN, lọc web và bảo vệ truy cập AI</a></h3>
+          <p class="lab-meta">2 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/global-secure-access-thay-vpn/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/global-secure-access-thay-vpn">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Zero Trust|XDR|AI Security" data-text="security copilot: tóm tắt incident, viết kql, phân tích script zero trust xdr ai security security-copilot-cho-soc-analyst  kql">
+        <a class="lab-img" href="https://www.khongkho.com/security-copilot-cho-soc-analyst/"><img src="assets/covers/security-copilot-cho-soc-analyst.jpg" alt="Ảnh bìa bài Security Copilot: Tóm tắt incident, viết KQL, phân tích script trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Zero Trust</span><span class="chip">XDR</span><span class="chip">AI Security</span></div>
+          <h3><a href="https://www.khongkho.com/security-copilot-cho-soc-analyst/">Security Copilot: Tóm tắt incident, viết KQL, phân tích script</a></h3>
+          <p class="lab-meta">2 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/security-copilot-cho-soc-analyst/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/security-copilot-cho-soc-analyst">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Zero Trust|XDR" data-text="advanced hunting với kql: tìm mối đe dọa mà alert bỏ sót zero trust xdr tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot  kql">
+        <a class="lab-img" href="https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/"><img src="assets/covers/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot.jpg" alt="Ảnh bìa bài Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Zero Trust</span><span class="chip">XDR</span></div>
+          <h3><a href="https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/">Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót</a></h3>
+          <p class="lab-meta">19 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Zero Trust|Defender" data-text="defender for cloud: cspm và quét lỗ hổng cho azure workloads zero trust defender defender-for-cloud-cspm-quet-lo-hong  kql">
+        <a class="lab-img" href="https://www.khongkho.com/defender-for-cloud-cspm-quet-lo-hong/"><img src="assets/covers/defender-for-cloud-cspm-quet-lo-hong.jpg" alt="Ảnh bìa bài Defender for Cloud: CSPM và quét lỗ hổng cho Azure workloads trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Zero Trust</span><span class="chip">Defender</span></div>
+          <h3><a href="https://www.khongkho.com/defender-for-cloud-cspm-quet-lo-hong/">Defender for Cloud: CSPM và quét lỗ hổng cho Azure workloads</a></h3>
+          <p class="lab-meta">1 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/defender-for-cloud-cspm-quet-lo-hong/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/defender-for-cloud-cspm-quet-lo-hong">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Zero Trust|Sentinel" data-text="sentinel soar: tự động chặn user, báo teams và tạo ticket zero trust sentinel sentinel-soar-tu-dong-xu-ly-incident powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/sentinel-soar-tu-dong-xu-ly-incident/"><img src="assets/covers/sentinel-soar-tu-dong-xu-ly-incident.jpg" alt="Ảnh bìa bài Sentinel SOAR: Tự động chặn user, báo Teams và tạo ticket trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Zero Trust</span><span class="chip">Sentinel</span></div>
+          <h3><a href="https://www.khongkho.com/sentinel-soar-tu-dong-xu-ly-incident/">Sentinel SOAR: Tự động chặn user, báo Teams và tạo ticket</a></h3>
+          <p class="lab-meta">2 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/sentinel-soar-tu-dong-xu-ly-incident/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/sentinel-soar-tu-dong-xu-ly-incident">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Zero Trust|XDR" data-text="defender xdr: điều tra tấn công end-to-end trên một màn hình zero trust xdr dieu-tra-tan-cong-end-to-end-tu-mot-man-hinh-duy-nhat powershell kql">
+        <a class="lab-img" href="https://www.khongkho.com/dieu-tra-tan-cong-end-to-end-tu-mot-man-hinh-duy-nhat/"><img src="assets/covers/dieu-tra-tan-cong-end-to-end-tu-mot-man-hinh-duy-nhat.jpg" alt="Ảnh bìa bài Defender XDR: Điều tra tấn công end-to-end trên một màn hình trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Zero Trust</span><span class="chip">XDR</span></div>
+          <h3><a href="https://www.khongkho.com/dieu-tra-tan-cong-end-to-end-tu-mot-man-hinh-duy-nhat/">Defender XDR: Điều tra tấn công end-to-end trên một màn hình</a></h3>
+          <p class="lab-meta">2 PowerShell · 2 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/dieu-tra-tan-cong-end-to-end-tu-mot-man-hinh-duy-nhat/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/dieu-tra-tan-cong-end-to-end-tu-mot-man-hinh-duy-nhat">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Zero Trust|Defender|Intune" data-text="defender for endpoint: onboard thiết bị và bật asr rules zero trust defender intune defender-for-endpoint-onboard-asr-rules powershell kql">
+        <a class="lab-img" href="https://www.khongkho.com/defender-for-endpoint-onboard-asr-rules/"><img src="assets/covers/defender-for-endpoint-onboard-asr-rules.jpg" alt="Ảnh bìa bài Defender for Endpoint: Onboard thiết bị và bật ASR rules trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Zero Trust</span><span class="chip">Defender</span><span class="chip">Intune</span></div>
+          <h3><a href="https://www.khongkho.com/defender-for-endpoint-onboard-asr-rules/">Defender for Endpoint: Onboard thiết bị và bật ASR rules</a></h3>
+          <p class="lab-meta">4 PowerShell · 1 KQL</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/defender-for-endpoint-onboard-asr-rules/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/defender-for-endpoint-onboard-asr-rules">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Entra ID|Zero Trust" data-text="entra pim: kiểm soát tài khoản admin bằng just-in-time access entra id zero trust kiem-soat-tai-khoan-admin-voi-just-in-time-access powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/kiem-soat-tai-khoan-admin-voi-just-in-time-access/"><img src="assets/covers/kiem-soat-tai-khoan-admin-voi-just-in-time-access.jpg" alt="Ảnh bìa bài Entra PIM: Kiểm soát tài khoản admin bằng just-in-time access trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Entra ID</span><span class="chip">Zero Trust</span></div>
+          <h3><a href="https://www.khongkho.com/kiem-soat-tai-khoan-admin-voi-just-in-time-access/">Entra PIM: Kiểm soát tài khoản admin bằng just-in-time access</a></h3>
+          <p class="lab-meta">3 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/kiem-soat-tai-khoan-admin-voi-just-in-time-access/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/kiem-soat-tai-khoan-admin-voi-just-in-time-access">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Entra ID|Zero Trust|Intune" data-text="conditional access nâng cao: policy matrix và thiết bị compliant entra id zero trust intune conditional-access-nang-cao-policy-matrix powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/conditional-access-nang-cao-policy-matrix/"><img src="assets/covers/conditional-access-nang-cao-policy-matrix.jpg" alt="Ảnh bìa bài Conditional Access nâng cao: Policy matrix và thiết bị compliant trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Entra ID</span><span class="chip">Zero Trust</span><span class="chip">Intune</span></div>
+          <h3><a href="https://www.khongkho.com/conditional-access-nang-cao-policy-matrix/">Conditional Access nâng cao: Policy matrix và thiết bị compliant</a></h3>
+          <p class="lab-meta">2 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/conditional-access-nang-cao-policy-matrix/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/conditional-access-nang-cao-policy-matrix">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Entra ID|Zero Trust" data-text="microsoft entra id: xây dựng nền tảng zero trust từ đầu entra id zero trust xay-dung-zero-trust-tu-dau-voi-microsoft-entra-id powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/xay-dung-zero-trust-tu-dau-voi-microsoft-entra-id/"><img src="assets/covers/xay-dung-zero-trust-tu-dau-voi-microsoft-entra-id.jpg" alt="Ảnh bìa bài Microsoft Entra ID: Xây dựng nền tảng Zero Trust từ đầu trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Entra ID</span><span class="chip">Zero Trust</span></div>
+          <h3><a href="https://www.khongkho.com/xay-dung-zero-trust-tu-dau-voi-microsoft-entra-id/">Microsoft Entra ID: Xây dựng nền tảng Zero Trust từ đầu</a></h3>
+          <p class="lab-meta">4 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/xay-dung-zero-trust-tu-dau-voi-microsoft-entra-id/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/xay-dung-zero-trust-tu-dau-voi-microsoft-entra-id">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Purview" data-text="purview dlp: chặn rò rỉ mã nguồn java bằng ocr và sit purview purview-dlp-ocr-ma-nguon-java powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/purview-dlp-ocr-ma-nguon-java/"><img src="assets/covers/purview-dlp-ocr-ma-nguon-java.jpg" alt="Ảnh bìa bài Purview DLP: Chặn rò rỉ mã nguồn Java bằng OCR và SIT trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Purview</span></div>
+          <h3><a href="https://www.khongkho.com/purview-dlp-ocr-ma-nguon-java/">Purview DLP: Chặn rò rỉ mã nguồn Java bằng OCR và SIT</a></h3>
+          <p class="lab-meta">3 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/purview-dlp-ocr-ma-nguon-java/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/purview-dlp-ocr-ma-nguon-java">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Purview" data-text="endpoint dlp: chặn upload dữ liệu lên google drive và dropbox purview chan-upload-du-lieu-nhay-cam-len-google-drive-dropbox powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/chan-upload-du-lieu-nhay-cam-len-google-drive-dropbox/"><img src="assets/covers/chan-upload-du-lieu-nhay-cam-len-google-drive-dropbox.jpg" alt="Ảnh bìa bài Endpoint DLP: Chặn upload dữ liệu lên Google Drive và Dropbox trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Purview</span></div>
+          <h3><a href="https://www.khongkho.com/chan-upload-du-lieu-nhay-cam-len-google-drive-dropbox/">Endpoint DLP: Chặn upload dữ liệu lên Google Drive và Dropbox</a></h3>
+          <p class="lab-meta">2 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/chan-upload-du-lieu-nhay-cam-len-google-drive-dropbox/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/chan-upload-du-lieu-nhay-cam-len-google-drive-dropbox">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Purview" data-text="microsoft purview dlp: ngăn chặn rò rỉ source code purview ngan-chan-ro-ri-source-code powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/ngan-chan-ro-ri-source-code/"><img src="assets/covers/ngan-chan-ro-ri-source-code.jpg" alt="Ảnh bìa bài Microsoft Purview DLP: Ngăn chặn rò rỉ source code trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Purview</span></div>
+          <h3><a href="https://www.khongkho.com/ngan-chan-ro-ri-source-code/">Microsoft Purview DLP: Ngăn chặn rò rỉ source code</a></h3>
+          <p class="lab-meta">2 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/ngan-chan-ro-ri-source-code/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/ngan-chan-ro-ri-source-code">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Purview" data-text="purview information protection - phần 2: label và dlp purview trien-khai-microsoft-purview-information-protection-phan-2 powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/trien-khai-microsoft-purview-information-protection-phan-2/"><img src="assets/covers/trien-khai-microsoft-purview-information-protection-phan-2.jpg" alt="Ảnh bìa bài Purview Information Protection - Phần 2: Label và DLP trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Purview</span></div>
+          <h3><a href="https://www.khongkho.com/trien-khai-microsoft-purview-information-protection-phan-2/">Purview Information Protection - Phần 2: Label và DLP</a></h3>
+          <p class="lab-meta">4 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/trien-khai-microsoft-purview-information-protection-phan-2/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/trien-khai-microsoft-purview-information-protection-phan-2">Xem script</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab" data-cats="Purview|Intune" data-text="purview information protection - phần 1: chuẩn bị thiết bị purview intune trien-khai-microsoft-purview-information-protection-phan-1 powershell ">
+        <a class="lab-img" href="https://www.khongkho.com/trien-khai-microsoft-purview-information-protection-phan-1/"><img src="assets/covers/trien-khai-microsoft-purview-information-protection-phan-1.jpg" alt="Ảnh bìa bài Purview Information Protection - Phần 1: Chuẩn bị thiết bị trên khongkho.com" loading="lazy" width="768" height="403"></a>
+        <div class="lab-body">
+          <div class="chips"><span class="chip">Purview</span><span class="chip">Intune</span></div>
+          <h3><a href="https://www.khongkho.com/trien-khai-microsoft-purview-information-protection-phan-1/">Purview Information Protection - Phần 1: Chuẩn bị thiết bị</a></h3>
+          <p class="lab-meta">4 PowerShell</p>
+          <div class="lab-links">
+            <a class="btn-sm" href="https://www.khongkho.com/trien-khai-microsoft-purview-information-protection-phan-1/">Đọc bài</a>
+            <a class="btn-sm ghost" href="https://github.com/dakmedia/khongkho-labs/tree/main/trien-khai-microsoft-purview-information-protection-phan-1">Xem script</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="empty" hidden>Chưa có lab khớp. Thử từ khóa khác.</p>
+  </section>
+
+  <section class="wrap author" id="tac-gia">
+    <div class="card author-card">
+      <img class="avatar" src="assets/tac-gia.jpg" alt="Long Tran, tác giả blog Không Khó" width="160" height="160" loading="lazy">
+      <div>
+        <p class="kicker">Tác giả</p>
+        <h2>Long Tran</h2>
+        <p class="role">AI Manager, Technology Division tại GalaxyOne · Microsoft Certified Trainer (MCT) · TP. Hồ Chí Minh</p>
+        <p>Mình viết hướng dẫn thực hành về Microsoft Security (Entra ID, Defender XDR, Purview, Intune, Sentinel) và AI Security bằng tiếng Việt. Trước đây mình là Account Technology Strategist tại Microsoft Vietnam (2021–2024).</p>
+        <p class="certs">SC-100 Cybersecurity Architect Expert · AZ-305 Azure Solutions Architect Expert · AWS Solutions Architect – Professional · Google Professional Cloud Architect · PMP · ThS. An toàn thông tin</p>
+        <div class="links">
+          <a class="btn-sm" href="https://www.khongkho.com/">Blog khongkho.com</a>
+          <a class="btn-sm ghost" href="https://learn.microsoft.com/en-us/users/dakmedia">Microsoft Learn</a>
+          <a class="btn-sm ghost" href="https://github.com/dakmedia">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap others">
+    <h2>Repo khác</h2>
+    <ul class="repos"><li><a href="https://github.com/dakmedia/blogs"><strong>blogs</strong></a><span class="tag">Lưu trữ</span><span class="repo-desc">Blog Jekyll năm 2019. Archived, nội dung mới ở khongkho.com</span></li><li><a href="https://github.com/dakmedia/longtran.github.io"><strong>longtran.github.io</strong></a><span class="tag">Lưu trữ</span><span class="repo-desc">Ghi chú Azure năm 2019 (github.forever.vn). Archived, nội dung mới ở khongkho.com</span></li><li><a href="https://github.com/dakmedia/AZ-103-MicrosoftAzureAdministrator"><strong>AZ-103-MicrosoftAzureAdministrator</strong></a><span class="tag">Lưu trữ</span><span class="repo-desc">Fork of the MicrosoftLearning AZ-103 labs (exam retired). Archived.</span></li><li><a href="https://github.com/dakmedia/dakmedia"><strong>dakmedia</strong></a><span class="repo-desc">Profile README</span></li></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>Không Khó</strong> · AI không ảo, Cyber không khó.</p>
+    <p><a href="https://www.khongkho.com/">khongkho.com</a> · <a href="https://github.com/dakmedia">github.com/dakmedia</a> · Script theo giấy phép MIT</p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
