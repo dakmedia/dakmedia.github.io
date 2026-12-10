@@ -86,9 +86,7 @@ h2 a { color: inherit; }
 .empty { text-align: center; color: var(--muted); }
 
 .author-card { display: grid; grid-template-columns: 160px 1fr; gap: 32px; align-items: start; padding: 28px 32px; }
-.author-id { width: fit-content; text-align: center; }
-.avatar { display: block; width: 160px; height: 160px; border-radius: 16px; object-fit: cover; }
-.author-id h2 { margin: 14px 0 0; font-size: 24px; }
+.avatar { width: 160px; height: 160px; border-radius: 16px; object-fit: cover; }
 .role { margin: 0 0 12px; color: var(--muted); font-weight: 600; }
 .links { display: flex; gap: 8px; flex-wrap: wrap; }
 
